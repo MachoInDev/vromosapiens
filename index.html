@@ -1,1 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>vromosapien | the true internet!</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      box-sizing: border-box;
+      font-family: "Comic Sans MS", "Comic", Arial, sans-serif;
+      color: #000000;
+      background: linear-gradient(135deg, #ff5100, #ffef08);
+    }
+    h1 { text-align: center; }
+    .page-layout {
+      width: min(100%, 1100px);
+      display: grid;
+      grid-template-columns: minmax(150px, 1fr) minmax(280px, 2fr) minmax(150px, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .side-panel, article, footer {
+      padding: 16px;
+      border: 2px solid #000;
+      background: rgba(255, 255, 255, 0.55);
+    }
+    .side-panel h2, article h2 { margin-top: 0; }
+    .nav-buttons { display: grid; gap: 8px; }
+    .nav-buttons button { min-height: 36px; }
+    article { text-align: center; }
+    #portal-button { max-width: 100%; }
+    footer {
+      width: min(100%, 1068px);
+      text-align: center;
+      box-sizing: border-box;
+    }
+    footer a { color: #000; margin: 0 8px; }
+    @media (max-width: 700px) {
+      .page-layout { grid-template-columns: 1fr; }
+      .side-panel { order: 2; }
+      article { order: 1; }
+      .right-panel { order: 3; }
+    }
+  </style>
+</head>
+<body>
+  <h1>vromosapien | the true internet!</h1>
+  <main class="page-layout">
+    <nav class="side-panel" aria-label="Main navigation">
+      <h2>Explore</h2>
+<div class="nav-buttons">
+  <button onclick="location.href='index.html'" type="button">home</button>
+  <button onclick="location.href='kewl-stuff.html'" type="button">kewl stuff</button>
+  <button onclick="location.href='archives.html'" type="button">the archives</button>
+  <button onclick="location.href='games.html'" type="button">games!!!</button>
+</div>
+    </nav>
+    <article>
+      <h2>welcome, internet traveler!</h2>
+      <button id="portal-button" type="button" aria-label="Portal to the true internet" aria-expanded="false" aria-controls="portal-content" style="width: 240px; height: 24px;">
+        enter portal to the true internet!
+      </button>
+      <div id="portal-content" hidden>
+        <p>welcome to the true internet!</p>
+        <img src="images/vroAlbum1.gif" alt="tuffest thing ever" width="240" height="240">
+      </div>
+    </article>
+    <aside class="side-panel right-panel">
+        <section>
+        <h2>random splash message:</h2>
+         <button id="reroll-btn" type="button">↻ reroll splash</button>
+<div id="splash-container">
+  <span id="splash-text">Loading...</span>
 
+</div>
+
+<script>
+  let splashes = [];
+  let currentIndex = -1;
+
+  function showRandomSplash() {
+    if (splashes.length === 0) return;
+
+    let nextIndex = Math.floor(Math.random() * splashes.length);
+    // Avoid showing the exact same splash twice in a row if there are 2+ items
+    if (splashes.length > 1) {
+      while (nextIndex === currentIndex) {
+        nextIndex = Math.floor(Math.random() * splashes.length);
+      }
+    }
+
+    currentIndex = nextIndex;
+    document.getElementById('splash-text').textContent = splashes[currentIndex];
+  }
+
+  fetch('./index files/splashes.json')
+    .then(response => {
+      if (!response.ok) throw new Error('Could not find splashes.json (Status ' + response.status + ')');
+      return response.json();
+    })
+    .then(data => {
+      splashes = data;
+      showRandomSplash();
+    })
+    .catch(error => {
+      document.getElementById('splash-text').textContent = 'Error: ' + error.message;
+    });
+
+  document.getElementById('reroll-btn').addEventListener('click', showRandomSplash);
+</script>
+
+
+        </section>
+      <section>
+        <h2>what's new?</h2>
+        <p>fresh, delicious updates:</p>
+      </section>
+      <section>
+        <h2>shoutouts!</h2>
+        <p>shoutout to jar jar binks, our first supporter. <3</p>
+      </section>
+    </aside>
+  </main>
+  <footer>
+    <p>welcome to the footer. welcome, foot lover.</p>
+    <a href="#">about</a>
+    <a href="#">contact</a>
+    <a href="#">secret mode</a>
+    <p>made by machoDev!</p>
+  </footer>
+  <script>
+    const portalButton = document.getElementById("portal-button");
+    const portalContent = document.getElementById("portal-content");
+
+    portalButton.addEventListener("click", () => {
+      const isHidden = portalContent.hidden;
+      portalContent.hidden = !isHidden;
+      portalButton.setAttribute("aria-expanded", String(isHidden));
+    });
+  </script>
+</body>
+</html>

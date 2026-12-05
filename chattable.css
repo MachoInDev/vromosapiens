@@ -1,0 +1,170 @@
+/* =========================================
+   GLOBAL & BACKGROUND
+   ========================================= */
+* {
+  font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Comic Neue", cursive,;
+  box-sizing: border-box;
+}
+
+body, #background {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #ff3b1d 0%, #ff7b00 50%, #ffea00 100%);
+  background-attachment: fixed;
+  color: #1a1a1a;
+}
+
+/* =========================================
+   TOP BANNER & CONTROLS
+   ========================================= */
+   /* Hide the default "Chattable" text/logo inside the banner */
+#top_banner {
+  background: rgba(184, 29, 0, 0.85);
+  border-bottom: 2px solid #b81d00;
+  padding: 6px 10px;
+  font-size: 0; /* Hides original text without hiding the settings button */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Hide any default logo image or SVG if present */
+#top_banner > img,
+#top_banner > svg,
+#top_banner > a {
+  display: none;
+}
+
+/* Insert your custom chat title */
+#top_banner::before {
+  content: "vromoChat"; /* <-- Change this to whatever you want! */
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #fff8dc;
+}
+
+#settings, #emojiTrayToggle {
+  filter: drop-shadow(1px 1px 0px #b81d00);
+  cursor: pointer;
+}
+
+/* =========================================
+   CHAT MESSAGES
+   ========================================= */
+.allMessages {
+  background: rgba(255, 255, 255, 0.88);
+  border: 2px solid #ff5500;
+  border-radius: 14px;
+  padding: 8px 12px;
+  margin: 6px 8px;
+  box-shadow: 0 3px 6px rgba(184, 29, 0, 0.2);
+}
+
+/* Messages sent by you */
+.sent {
+  background: rgba(255, 250, 210, 0.95);
+  border-color: #ff9900;
+}
+
+/* Messages received from others */
+.received {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: #ff4500;
+}
+
+/* Pinned messages */
+.pinned {
+  background: #fff3b0;
+  border: 2px dashed #d62828;
+}
+
+.senderInfo {
+  font-weight: bold;
+  color: #b81d00;
+  margin-bottom: 3px;
+}
+
+.msgBody {
+  color: #1a1a1a;
+  word-wrap: break-word;
+}
+
+#timestamp {
+  font-size: 0.75rem;
+  color: #7a2e00;
+}
+
+/* Pinged username highlight */
+.highlight {
+  background-color: #ffea00;
+  color: #b81d00;
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+/* =========================================
+   INPUT BOX & BANNERS
+   ========================================= */
+#input {
+  background: rgba(255, 255, 255, 0.95);
+  color: #1a1a1a;
+  border: 2px solid #b81d00;
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin: 6px;
+  outline: none;
+}
+
+#input:empty::before {
+  content: "Type a message...";
+  color: #9e472a;
+}
+
+#replyBanner {
+  background: #ff7b00;
+  color: #ffffff;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-top: 2px solid #b81d00;
+}
+
+#is_typing {
+  background: rgba(255, 255, 255, 0.85);
+  color: #b81d00;
+  border-radius: 10px;
+  padding: 3px 8px;
+  font-size: 0.85rem;
+}
+
+/* =========================================
+   BUTTONS, MODALS & EMOJI TRAY
+   ========================================= */
+#loadMore, #scrollToBottom {
+  background: linear-gradient(to right, #ff4500, #ffa500);
+  color: #ffffff;
+  border: 2px solid #b81d00;
+  border-radius: 12px;
+  padding: 5px 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#emojiTray, .dialogueModal {
+  background: rgba(255, 248, 225, 0.96);
+  border: 2px solid #ff5500;
+  border-radius: 12px;
+  color: #1a1a1a;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 234, 0, 0.3);
+}
+::-webkit-scrollbar-thumb {
+  background: #ff5500;
+  border-radius: 4px;
+}

@@ -3,7 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  .rainbow-marquee {
+    color: #fff;
+    padding: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none; /* Prevents accidental text highlighting on mobile tap */
+  }
+
+  .rainbow-text {
+    display: inline-block;
+  }
+
+  /* Applies the rainbow to the inner span so the marquee's position never resets */
+  .rainbow-marquee:hover .rainbow-text,
+  .rainbow-marquee:active .rainbow-text {
+    background: linear-gradient(
+      90deg,
+      #ff0000, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3, #ff0000
+    );
+    background-size: 200% auto;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: rainbow-shift 2s linear infinite;
+  }
+
+  @keyframes rainbow-shift {
+    0%   { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+</style>
+
+<marquee
+  class="rainbow-marquee"
+  behavior="scroll" 
+  direction="left" 
+  scrollamount="5">
+  <span class="rainbow-text">
+    :o) hi internet! what are you waiting for? explore! you can chat on the bottom left, enter the portal, or check out our selection of games! have fun, and remember, embrace vromosapien. -machoDev
+  </span>
+</marquee>
+
+
   <title>vromosapien | the true internet!</title>
+  <script src="https://iframe.chat/scripts/main.min.js"></script>
+<script>
+  chattable.initialize({
+    stylesheet: "chattable.css"
+  });
+</script>
   <style>
     body {
       margin: 0;
@@ -54,12 +104,16 @@
   <h1>vromosapien | the true internet!</h1>
   <main class="page-layout">
     <nav class="side-panel" aria-label="Main navigation">
-      <h2>Explore</h2>
+      <h2>explore!</h2>
 <div class="nav-buttons">
   <button onclick="location.href='index.html'" type="button">home</button>
   <button onclick="location.href='kewl-stuff.html'" type="button">kewl stuff</button>
   <button onclick="location.href='archives.html'" type="button">the archives</button>
   <button onclick="location.href='games.html'" type="button">games!!!</button>
+</div>
+<div>
+  <br>
+  <iframe src="https://iframe.chat/embed?chat=11510260" id="chattable" style="width: 225px; height: 275px; border: none;"></iframe>
 </div>
     </nav>
     <article>
@@ -69,7 +123,7 @@
       </button>
       <div id="portal-content" hidden>
         <p>welcome to the true internet!</p>
-        <img src="images/vroAlbum1.gif" alt="tuffest thing ever" width="240" height="240">
+        <img src="images/vroAlbum1.gif" alt="tuffest thing ever" width="240" height="240">          
       </div>
     </article>
     <aside class="side-panel right-panel">
@@ -128,6 +182,45 @@
         <h2>shoutouts!</h2>
         <p>shoutout to jar jar binks, our first supporter. <3</p>
       </section>
+      <section>
+        <h4>wall of buttons</h4>
+      <div class="button-wall">
+  <a href="https://vromosapien.github.io" target="_blank" rel="noopener">
+    <img src="buttons/vroButton.gif" width="88" height="31" alt="vromosapien">
+  </a>
+  <a href="https://neocities.org" target="_blank" rel="noopener">
+    <img src="https://nyarchmarestoley.neocities.org/buttons/button388.gif" width="88" height="31" alt="sburb">
+  </a>
+  <a href="https://homestuck.net" target="_blank" rel="noopener">
+    <img src="https://eggramen.neocities.org/creations/edits/sun_88x31_dual_border.png" width="88" height="31" alt="homestuck">
+  </a>
+<a href="deltarune.com" target="_blank" rel="noopener">
+    <img src="https://nyarchmarestoley.neocities.org/buttons/button285.gif" width="88" height="31" alt="">
+  </a>
+  <a href="" target="_blank" rel="noopener">
+    <img src="" width="88" height="31" alt="">
+  </a>
+  <a href="" target="_blank" rel="noopener">
+    <img src="" width="88" height="31" alt="">
+  </a>
+</div>
+
+<style>
+  .button-wall {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .button-wall img {
+    display: block;
+    width: 88px;
+    height: 31px;
+    image-rendering: pixelated;
+  }
+</style>
+
+</section>
     </aside>
   </main>
   <footer>
